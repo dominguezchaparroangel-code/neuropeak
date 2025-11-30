@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroPeak Performance — Centro de Alto Rendimiento</title>
+  <meta name="description" content="Centro de alto rendimiento híbrido (clínica + plataforma digital) con IA en tiempo real, coach 360º, VR/AR y sensores para entrenamiento y rehabilitación deportiva personalizada.">
+  <meta name="theme-color" content="#0c1b33">
+  <style>
+    :root{
+      --bg:#0c1b33;
+      --bg-2:#0f2242;
+      --brand:#38e1b8;
+      --brand-2:#19bfa0;
+      --light:#f4f7fb;
+      --muted:#9fb0c7;
+      --text:#0d1b2a;
+      --shadow: 0 10px 30px rgba(0,0,0,.15);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --maxw: 1200px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:#1b2a41;
+      background:#fff;
+      line-height:1.5;
+    }
+    a{color:var(--brand-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+    .btn{
+      display:inline-block; padding:12px 20px; border-radius:999px;
+      background:var(--brand); color:#042; font-weight:700; box-shadow:var(--shadow);
+      border:0; cursor:pointer; transition:transform .05s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.outline{background:transparent; border:2px solid var(--brand); color:#083; box-shadow:none}
+    .tag{display:inline-block; padding:6px 12px; background:#e8fffa; color:#086; border-radius:999px; font-weight:700; font-size:.85rem}
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:40; backdrop-filter:saturate(1.2) blur(8px);
+      background:rgba(255,255,255,.8); border-bottom:1px solid #e6eef6;
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:.3px}
+    .brand-logo{width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--brand),#72ffe3); display:grid; place-items:center; box-shadow:var(--shadow)}
+    .brand-logo svg{width:24px; height:24px}
+    nav ul{display:flex; gap:18px; list-style:none; padding:0; margin:0; flex-wrap:wrap}
+    nav a{font-weight:600; color:#24364d}
+    .cta-group{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    /* Hero */
+    .hero{
+      background: radial-gradient(1200px 600px at 80% -10%, #cffff4 0%, transparent 60%) ,linear-gradient(0deg,#ffffff,#ffffff);
+    }
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:center; padding:48px 0}
+    .hero-card{
+      background:linear-gradient(180deg,#ffffff, #f6fbff);
+      border:1px solid #e8f1fb; border-radius:var(--radius);
+      padding:28px; box-shadow:var(--shadow);
+    }
+    .hero h1{font-size:clamp(28px,3.4vw,52px); margin:0 0 10px}
+    .hero p{font-size:1.05rem; color:#4b5f78}
+    .device{
+      border-radius:28px; background:linear-gradient(160deg,var(--bg),var(--bg-2)); padding:22px;
+      color:#cfe8ff; box-shadow:var(--shadow); position:relative; overflow:hidden;
+      min-height:420px;
+    }
+    .device .chip{
+      position:absolute; inset:auto 16px 16px auto; background:#102a43; padding:10px 14px; border-radius:12px; font-size:.85rem; color:#c8e6ff; border:1px solid #1f3a5c;
+    }
+    .pills{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 0}
+    .pill{padding:8px 12px; background:#0f2447; color:#d9fff6; border:1px solid #1d3b66; border-radius:999px; font-size:.85rem}
+    /* Sections */
+    section{padding:64px 0}
+    section h2{font-size:clamp(22px,2.4vw,36px); margin:0 0 16px}
+    .lead{color:#49607a; max-width:900px}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .card{
+      background:#fff; border:1px solid #e7eef6; border-radius:var(--radius-sm); padding:22px; box-shadow:var(--shadow);
+    }
+    .card h3{margin:0 0 6px}
+    .meta{color:#6a7d96; font-size:.95rem}
+    .icon{width:22px; height:22px; margin-right:6px; vertical-align:-4px}
+    /* Pricing */
+    .pricing{background:#f7fafc; border-top:1px solid #e6eef6; border-bottom:1px solid #e6eef6}
+    .price-card{display:flex; flex-direction:column; gap:10px; border-radius:16px; border:1px solid #dfeaf6; padding:22px; background:#fff; box-shadow:var(--shadow)}
+    .price{font-size:2rem; font-weight:900}
+    .muted{color:#7a8ea8}
+    /* How it works timeline */
+    .timeline{display:grid; gap:14px}
+    .step{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start}
+    .badge{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#eafff9; color:#066; font-weight:900; border:1px solid #b6efe2}
+    /* Footer */
+    footer{background:#061326; color:#c0d7f9; border-top:1px solid #0a2348}
+    .foot-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; padding:38px 0}
+    .foot small{color:#86a2c3}
+    .social a{margin-right:10px}
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero-grid, .grid-3, .grid-2, .foot-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto}
+    }
+    /* Accessibility helpers */
+    .skip-link{position:absolute; left:-1000px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip-link:focus{position:static; width:auto; height:auto; padding:6px 10px; background:#000; color:#fff; z-index:999}
+  </style>
+</head>
+<body>
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
+<header aria-label="Barra de navegación">
+  <div class="container nav">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <!-- Simple mountain/peak logo -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 18L10 7l3 5 2-3 6 9H3z" fill="#003" opacity=".15"/>
+          <path d="M3 18l7-11 3 5 2-3 6 9" stroke="#021a33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>NeuroPeak <span style="color:var(--brand-2)">Performance</span></span>
+    </div>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#tecnologia">Tecnología</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="cta-group">
+      <a class="btn" href="#contacto">Reservar valoración</a>
+      <a class="btn outline" href="#app">Descargar app (próx.)</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <span class="tag">Centro de alto rendimiento híbrido</span>
+        <h1 id="hero-title">Rehabilitación y entrenamiento <em>inteligentes</em> con IA en tiempo real</h1>
+        <p>Unimos fisioterapia deportiva, biomecánica, psicología y nutrición con sensores, VR/AR y una plataforma digital para que cada sesión se adapte a tus datos minuto a minuto.</p>
+        <div class="pills" aria-label="Tecnologías destacadas">
+          <span class="pill">IA de ajuste dinámico</span>
+          <span class="pill">Coach digital 360º</span>
+          <span class="pill">VR/AR inmersivo</span>
+          <span class="pill">Wearables y análisis de movimiento</span>
+        </div>
+        <p style="margin-top:14px">
+          <a class="btn" href="#planes">Ver planes</a>
+          <a class="btn outline" href="#servicios">Explorar servicios</a>
+        </p>
+      </div>
+      <div class="device" role="img" aria-label="Mockup de panel con métricas de rendimiento">
+        <div class="chip">Rendimiento hoy: 92/100</div>
+        <h3 style="margin:0 0 8px">Panel en tiempo real</h3>
+        <p class="muted">Fuerza • Fatiga • Variabilidad cardiaca • Técnica • Calidad de sueño</p>
+        <ul>
+          <li>Recomendación de carga: <strong>+7%</strong> (base en recuperación)</li>
+          <li>Riesgo de lesión: <strong>Bajo</strong></li>
+          <li>Plan del día: <strong>HIIT técnico + movilidad + crioterapia</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" aria-labelledby="servicios-title">
+    <div class="container">
+      <h2 id="servicios-title">Servicios</h2>
+      <p class="lead">Todo lo que necesitas para pasar de la lesión al máximo rendimiento, en un mismo ecosistema.</p>
+      <div class="grid-3" role="list">
+        <article class="card" role="listitem">
+          <h3>Fisioterapia & Rehabilitación deportiva</h3>
+          <p class="meta">Evaluación funcional, tratamiento manual y readaptación a la carga.</p>
+          <ul>
+            <li>Lesiones musculares, tendinopatías y retorno al juego.</li>
+            <li>Chinesiterapia, Tecar, láser y electroterapia cuando se requiera.</li>
+            <li>Prevención y educación en el movimiento.</li>
+          </ul>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Coach digital 360º</h3>
+          <p class="meta">Nutrición, psicología del deporte, sueño y recuperación, integrados en una sola app.</p>
+          <ul>
+            <li>Planes que se ajustan con tus métricas reales (HRV, carga, sueño).</li>
+            <li>Feedback humano de entrenadores de élite.</li>
+          </ul>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Biomecánica & Valoración</h3>
+          <p class="meta">Cámaras 3D y sensores para técnica y simetrías.</p>
+          <ul>
+            <li>Informes automáticos con puntos críticos y progresión.</li>
+            <li>Integración con wearables comerciales.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px" role="list">
+        <article class="card" role="listitem">
+          <h3>Entrenamiento VR/AR inmersivo</h3>
+          <p class="meta">Simula competiciones, situaciones de presión y público.</p>
+          <ul>
+            <li>Mejora de toma de decisiones y control del estrés.</li>
+            <li>Transferencia al deporte real.</li>
+          </ul>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Recuperación y sueño</h3>
+          <p class="meta">Crioterapia, hipoxia y protocolos guiados por IA.</p>
+          <ul>
+            <li>Plan de descanso individualizado.</li>
+            <li>Alertas de riesgo por fatiga acumulada.</li>
+          </ul>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Acceso global</h3>
+          <p class="meta">Entrena desde nuestro centro o desde cualquier lugar.</p>
+          <ul>
+            <li>App con videollamadas y comunidad.</li>
+            <li>Kits de sensores y gafas VR opcionales.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGÍA -->
+  <section id="tecnologia" aria-labelledby="tec-title">
+    <div class="container">
+      <h2 id="tec-title">Tecnología que te impulsa</h2>
+      <p class="lead">Datos claros para decisiones mejores. La IA aprende de tu respuesta a la carga y adapta el plan cada día.</p>
+      <div class="grid-3">
+        <div class="card"><h3>IA en tiempo real</h3><p>Modelos que combinan fuerza, HRV, fatiga percibida, técnica y sueño para ajustar cargas y descansos.</p></div>
+        <div class="card"><h3>Sensores & análisis 3D</h3><p>Wearables y cámaras 3D para evaluar simetrías, estabilidad y economía de movimiento.</p></div>
+        <div class="card"><h3>VR/AR</h3><p>Escenarios inmersivos para entrenar bajo presión sin riesgo físico y con feedback instantáneo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" aria-labelledby="cf-title">
+    <div class="container">
+      <h2 id="cf-title">Cómo funciona</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="timeline">
+            <div class="step"><div class="badge">1</div><div><strong>Registro y kit</strong><br/>Smartwatch + sensores de movimiento + gafas VR (opcional).</div></div>
+            <div class="step"><div class="badge">2</div><div><strong>Valoración inicial</strong><br/>Biomecánica, fuerza, movilidad y hábitos (sueño, estrés, nutrición).</div></div>
+            <div class="step"><div class="badge">3</div><div><strong>Plan dinámico</strong><br/>La IA adapta objetivos, cargas y descansos según tu respuesta diaria.</div></div>
+            <div class="step"><div class="badge">4</div><div><strong>Entreno híbrido</strong><br/>Centro NeuroPeak o remoto con coach digital + feedback humano.</div></div>
+            <div class="step"><div class="badge">5</div><div><strong>Seguimiento & comunidad</strong><br/>Retos, progresos y reportes para ti y tu entrenador.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Resultados esperados</h3>
+          <ul>
+            <li>Menos lesiones y mejor retorno a la competición.</li>
+            <li>Mejoras en potencia, técnica y toma de decisiones.</li>
+            <li>Mayor adherencia gracias a la personalización y la motivación.</li>
+          </ul>
+          <p class="muted">*Los protocolos se ajustan a tu deporte y nivel (élite, talento joven, amateur exigente).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section id="planes" class="pricing" aria-labelledby="planes-title">
+    <div class="container">
+      <h2 id="planes-title">Planes y precios</h2>
+      <p class="lead">Relación a largo plazo con opciones para cada perfil. Sin permanencia: cancela o cambia cuando quieras.</p>
+      <div class="grid-3">
+        <div class="price-card" aria-label="Plan Base">
+          <h3>Base</h3>
+          <div class="price">€39<span class="muted">/mes</span></div>
+          <ul>
+            <li>App + coach digital 360º</li>
+            <li>2 valoraciones al mes</li>
+            <li>Integración con wearables</li>
+          </ul>
+          <a class="btn" href="#contacto">Empezar</a>
+        </div>
+        <div class="price-card" aria-label="Plan Pro" style="border-color:#9aeedc">
+          <h3>Pro</h3>
+          <div class="price">€99<span class="muted">/mes</span></div>
+          <ul>
+            <li>Todo lo del Base</li>
+            <li>Sesiones presenciales mensuales</li>
+            <li>VR/AR en centro NeuroPeak</li>
+          </ul>
+          <a class="btn" href="#contacto">Empezar</a>
+        </div>
+        <div class="price-card" aria-label="Plan Élite">
+          <h3>Élite</h3>
+          <div class="price">€249<span class="muted">/mes</span></div>
+          <ul>
+            <li>Preparador personal de élite</li>
+            <li>Laboratorio de biomecánica avanzado</li>
+            <li>Reportes para staff técnico</li>
+          </ul>
+          <a class="btn" href="#contacto">Empezar</a>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:8px">Para clubes y federaciones: <a href="#contacto">solicitar propuesta</a>.</p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" aria-labelledby="contacto-title">
+    <div class="container">
+      <h2 id="contacto-title">Contacto</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Centro NeuroPeak</h3>
+          <p><strong>Dirección:</strong> Av. Innovación 123, (tu ciudad)</p>
+          <p><strong>Horario:</strong> Lun–Vie 9:00–20:00 · Sáb 9:00–13:00</p>
+          <p><strong>Tel:</strong> <a href="tel:+34111222333">+34 111 222 333</a><br/>
+             <strong>Email:</strong> <a href="mailto:info@neuropeak.com">info@neuropeak.com</a></p>
+          <p class="muted">Síguenos en redes para ver casos reales y consejos de rendimiento.</p>
+          <p class="social">
+            <a href="#" aria-label="Instagram">Instagram</a> ·
+            <a href="#" aria-label="YouTube">YouTube</a> ·
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          </p>
+        </div>
+        <div class="card">
+          <h3>Reserva una valoración</h3>
+          <form aria-label="Formulario de contacto" onsubmit="event.preventDefault(); alert('¡Gracias! Nos pondremos en contacto contigo.');">
+            <label>Nombre<br/><input required type="text" name="name" style="width:100%;padding:10px;border:1px solid #d7e4f2;border-radius:10px"></label><br/><br/>
+            <label>Email<br/><input required type="email" name="email" style="width:100%;padding:10px;border:1px solid #d7e4f2;border-radius:10px"></label><br/><br/>
+            <label>Mensaje<br/><textarea rows="4" name="msg" style="width:100%;padding:10px;border:1px solid #d7e4f2;border-radius:10px"></textarea></label><br/><br/>
+            <button class="btn" type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-grid">
+    <div>
+      <h3 style="margin-top:0">NeuroPeak Performance</h3>
+      <p>Democratizamos la tecnología de alto rendimiento para que cualquier deportista entrene con el mismo nivel de personalización que un atleta olímpico.</p>
+      <small>© 2025 NeuroPeak. Todos los derechos reservados · <a href="#">Privacidad</a> · <a href="#">Términos</a></small>
+    </div>
+    <div>
+      <h4>Centro</h4>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#tecnologia">Tecnología</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Soporte</h4>
+      <ul>
+        <li><a href="#contacto">Reservas</a></li>
+        <li><a href="#contacto">Prensa</a></li>
+        <li><a href="#contacto">Proveedores</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
